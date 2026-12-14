@@ -1,23 +1,18 @@
-import BotonFavorita from "./BotonFavorita";
+import Link from "next/link";
+import EtiquetaTipo from "@/app/componentes/EtiquetaTipo";
+import type { Aula } from "@/lib/tipos";
 
 interface PropsTarjetaAula {
-  nombre: string;
-  planta: number;
-  capacidad: number;
+  aula: Aula;
 }
 
-export default function TarjetaAula({
-  nombre,
-  planta,
-  capacidad,
-}: PropsTarjetaAula) {
+export default function TarjetaAula({ aula }: PropsTarjetaAula) {
   return (
-    <article className="rounded-lg border border-zinc-300 bg-white p-4">
-      <h2 className="text-xl font-semibold">{nombre}</h2>
-      <p>
-        Planta {planta} · Capacidad: {capacidad} personas
-      </p>
-      <BotonFavorita />
-    </article>
+    <div className="flex items-center justify-between gap-2">
+      <h2 className="text-xl font-semibold">
+        <Link href={`/aulas/${aula.id}`}>{aula.nombre}</Link>
+      </h2>
+      <EtiquetaTipo tipo={aula.tipo} />
+    </div>
   );
 }
