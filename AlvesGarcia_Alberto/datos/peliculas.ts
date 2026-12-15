@@ -1,6 +1,6 @@
 // DATOS DEL EXAMEN. No cambies el contenido del array.
 
-import { Genero, Pelicula } from "@/lib/tipos";
+import { Pelicula } from "@/lib/tipos";
 
 // Solo en la parte 1 podrás añadir el tipo `Pelicula` a la declaración.
 export const peliculas: Pelicula[] = [
